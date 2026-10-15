@@ -118,6 +118,17 @@ nav.abierto .menu-movil{display:flex}
 .estrellas{color:#F5B400;font-size:22px;letter-spacing:2px}
 .resenas-box p{color:var(--gris)}
 @media(min-width:761px){.resenas-box{grid-template-columns:auto 1fr auto}}
+.resenas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
+.r-card{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:22px;display:flex;flex-direction:column;gap:12px}
+.r-top{display:flex;align-items:center;gap:12px}
+.r-av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.r-card:nth-child(3n+2) .r-av{background:var(--verde)}
+.r-card:nth-child(3n) .r-av{background:var(--celeste);color:var(--navy)}
+.r-top b{display:block;font-size:15px}
+.r-top .estrellas{font-size:15px;letter-spacing:1px}
+.r-card blockquote{font-size:15px;line-height:1.6;flex:1}
+.r-fuente{font-size:12px;color:var(--gris);display:flex;align-items:center;gap:6px}
+@media(min-width:900px){.resenas-grid{grid-template-columns:repeat(3,1fr)}.r-card:first-child{grid-column:span 2}.r-card:first-child blockquote{font-size:17px}}
 
 /* Video */
 .video-sec{background:var(--navy);color:#fff}
@@ -544,6 +555,44 @@ body{padding-bottom:76px}
   <div class="wrap">
     <div class="kicker">Reseñas</div>
     <h2>Opiniones en Google</h2>
+    <p class="lead">Lo que dicen nuestros alumnos en nuestra ficha de Google.</p>
+    <div class="resenas-grid">
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">P</span><div><b>Pedro</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>Gran ambiente de trabajo y profesional, recomendado a todos los que quieran mejorar en cualquier aspecto, siempre ayudando en todos los detalles. Como Jugador de beisbol en Japon y selección Argentina, tremenda ayuda a la preparación fisica</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">V</span><div><b>Valentina Rovida</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>¡Excelente lugar para entrenar! Se nota el compromiso y la dedicación de Carlos y Sol, que están siempre atentos a ayudarte a mejorar, acompañarte en el proceso y motivarte a dar lo mejor de vos. Las rutinas son súper completas y variadas…</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">V</span><div><b>Viviana De La Rosa</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>¡Excelente entrenador! Súper profesional, dedicado y con una energía increíble. Te motiva a dar lo mejor de vos en cada entrenamiento, te ayuda a superarte y se compromete de verdad con tus resultados. Se nota que ama lo que hace y eso marca la diferencia. ¡Lo recomiendo al 100%!</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">L</span><div><b>Ludmila Schiariti</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>Me encanta entrenar acá porque puedo entrenar tranquila sin tener que esperar horas a que se libere una máquina. Carlos y Sol son unos genios!! Muy atentos y amorosos. Mi momento favorito del día es ir a entrenar con ellos</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">B</span><div><b>Bianca Jung</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>Empecé a entrenar fuerza con Carlitos y Sol este año, nunca me gustó ir a gimnasios ni hacer este tipo de entrenamiento pero con ellos todo es divertido y cuidado 🫶🏼 siempre aprendo un montón sobre el entrenamiento y sobre mi cuerpo…</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">M</span><div><b>Mariano Cukierman</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>Es un espacio espectacular para entrenar, tremendo ambiente para los que nos gusta la preparación para la competencia y trabajo personalizado para cada necesidad.</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+      <article class="r-card">
+        <div class="r-top"><span class="r-av" aria-hidden="true">M</span><div><b>Mildred Sanchez</b><span class="estrellas" aria-label="5 estrellas">★★★★★</span></div></div>
+        <blockquote>Me había costado mucho comenzar a entrenar, pero con tus clases online, se me ha hecho muy fácil y estoy viendo resultados como nunca! Estoy feliz!</blockquote>
+        <div class="r-fuente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg> Reseña en Google</div>
+      </article>
+    </div>
     <div class="resenas-box">
       <div class="estrellas" aria-hidden="true">★★★★★</div>
       <p><b>¿Entrenás con nosotros?</b><br>Dejanos tu opinión en Google: te lleva un minuto y nos ayuda a que más gente nos encuentre.</p>
@@ -675,9 +724,9 @@ body{padding-bottom:76px}
 const CONFIG = {
   whatsapp: '5491173721016',
   instagram: 'https://instagram.com/entrena.concarlitos',
-  googleVer: '',               // ← link de tu ficha de Google Maps
+  googleVer: 'https://maps.app.goo.gl/AkAERA95SBb1Fa3bA', // ← link de tu ficha de Google Maps
   googleDejar: '',             // ← link directo para dejar reseña
-  mapa: 'Washington 2589, Coghlan, Ciudad de Buenos Aires',
+  mapa: '-34.5652065,-58.4730934',   // ← coordenadas exactas de la ficha de Google
   barrios: ['Toda CABA'],
   mapsLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Washington 2589, Coghlan, Ciudad de Buenos Aires'),
   mensajes: {
@@ -704,8 +753,8 @@ document.querySelectorAll('[data-wa]').forEach(a => {
 });
 document.getElementById('ig').href = CONFIG.instagram;
 if (CONFIG.googleVer) document.getElementById('g-ver').href = CONFIG.googleVer;
-document.getElementById('g-dejar').href = CONFIG.googleDejar || CONFIG.mapsLink;
-document.getElementById('mapa').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(CONFIG.mapa) + '&z=15&output=embed';
+document.getElementById('g-dejar').href = CONFIG.googleDejar || CONFIG.googleVer || CONFIG.mapsLink;
+document.getElementById('mapa').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(CONFIG.mapa) + '&z=17&output=embed';
 document.querySelectorAll('.maps-link').forEach(a => a.href = CONFIG.googleVer || CONFIG.mapsLink);
 document.getElementById('anio').textContent = new Date().getFullYear();
 
