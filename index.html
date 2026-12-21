@@ -832,5 +832,70 @@ document.getElementById('promo-abrir').addEventListener('click', e => { e.stopPr
   setTimeout(() => vs.forEach(aAnimado), 2500);
 })();
 </script>
+<!-- Cursor y luz de marca (estilo b-roi, adaptado a la marca) -->
+<style id="cg-cursor-css">
+@media (hover:hover) and (pointer:fine){
+  html.cg-cur,html.cg-cur *{cursor:none!important}
+  html.cg-cur input,html.cg-cur textarea,html.cg-cur select,html.cg-cur [contenteditable]{cursor:auto!important}
+}
+.cg-dot,.cg-ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;will-change:transform;opacity:0;transition:opacity .25s}
+.cg-dot{width:12px;height:12px;background:#17BE7B;z-index:2147483647;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.cg-ring{width:42px;height:42px;background:rgba(23,190,123,.16);border:1px solid rgba(23,190,123,.38);z-index:2147483646;transition:opacity .25s,width .3s ease,height .3s ease,background .3s ease,border-color .3s ease}
+.cg-on .cg-dot,.cg-on .cg-ring{opacity:1}
+.cg-ring.cg-hover{width:70px;height:70px;background:rgba(23,190,123,.10);border-color:rgba(23,190,123,.55)}
+.cg-dot.cg-hover{width:6px;height:6px}
+.cg-ring.cg-down{width:30px;height:30px;background:rgba(23,190,123,.28)}
+.cg-ring.cg-txt,.cg-dot.cg-txt{opacity:0!important}
+.hero{position:relative;isolation:isolate}
+.cg-glow{position:absolute;left:0;top:0;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(70px);opacity:.8;will-change:transform;
+  background:radial-gradient(circle at 40% 40%,rgba(23,190,123,.55),rgba(23,190,123,.18) 45%,rgba(159,200,255,.25) 65%,transparent 72%)}
+.cg-glow.b{width:460px;height:460px;opacity:.6;background:radial-gradient(circle,rgba(159,200,255,.6),rgba(159,200,255,.15) 55%,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.cg-glow{display:none}}
+</style>
+<script>
+(function(){
+  var fino=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  // Luz que sigue al mouse en la portada
+  var hero=document.querySelector('.hero'),g1,g2,gx=0,gy=0,hx=0,hy=0,h2x=0,h2y=0;
+  if(hero&&!quieto){
+    g1=document.createElement('div');g1.className='cg-glow';g2=document.createElement('div');g2.className='cg-glow b';
+    hero.prepend(g2);hero.prepend(g1);
+    var r=hero.getBoundingClientRect();gx=r.width*.7;gy=r.height*.45;hx=gx;hy=gy;h2x=r.width*.25;h2y=r.height*.7;
+  }
+  // Cursor
+  var dot,ring;
+  if(fino){
+    document.documentElement.classList.add('cg-cur');
+    dot=document.createElement('div');dot.className='cg-dot';ring=document.createElement('div');ring.className='cg-ring';
+    document.body.appendChild(ring);document.body.appendChild(dot);
+    var SEL='a,button,[role="button"],summary,label,.btn,[onclick]',TXT='input,textarea,select,[contenteditable]';
+    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;document.documentElement.classList.add('cg-on')},{passive:true});
+    document.addEventListener('mouseleave',function(){document.documentElement.classList.remove('cg-on')});
+    document.addEventListener('mouseover',function(e){var t=e.target;var h=!!(t.closest&&t.closest(SEL)),x=!!(t.closest&&t.closest(TXT));ring.classList.toggle('cg-hover',h);dot.classList.toggle('cg-hover',h);ring.classList.toggle('cg-txt',x);dot.classList.toggle('cg-txt',x)});
+    addEventListener('mousedown',function(){ring.classList.add('cg-down')});addEventListener('mouseup',function(){ring.classList.remove('cg-down')});
+  }
+  var t0=performance.now();
+  function loop(t){
+    if(fino){
+      rx+=(mx-rx)*(quieto?1:.16);ry+=(my-ry)*(quieto?1:.16);
+      dot.style.transform='translate3d('+mx+'px,'+my+'px,0) translate(-50%,-50%)';
+      ring.style.transform='translate3d('+rx+'px,'+ry+'px,0) translate(-50%,-50%)';
+    }
+    if(g1){
+      var r=hero.getBoundingClientRect(),dentro=my>=r.top&&my<=r.bottom;
+      var k=(t-t0)/1000,tx=dentro&&fino?mx-r.left:r.width*(.62+.08*Math.sin(k*.5)),ty=dentro&&fino?my-r.top:r.height*(.45+.08*Math.cos(k*.4));
+      hx+=(tx-hx)*.05;hy+=(ty-hy)*.05;
+      h2x+=((r.width-hx)*.9-h2x)*.02;h2y+=(r.height*.75+40*Math.sin(k*.6)-h2y)*.03;
+      g1.style.transform='translate3d('+(hx-310)+'px,'+(hy-310)+'px,0)';
+      g2.style.transform='translate3d('+(h2x-230)+'px,'+(h2y-230)+'px,0)';
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
 </body>
 </html>
